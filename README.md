@@ -19,13 +19,13 @@ A simple Flask-based file management application with a clean web UI and RESTful
 To run the application, execute:
 
 ```bash
-# TODO: What does the next command do
+# Create a virtual environment. This command will create a 'venv' directory. 
 python3 -m venv venv
-# TODO: What does the next command do
+# Activate the virtual environment.
 source venv/bin/activate
-# TODO: What does the next command do
+# Install Flask.
 pip install flask
-# TODO: What does the next command do
+# Run the application.
 python3 app.py
 ```
 
@@ -51,8 +51,8 @@ curl http://127.0.0.1:5000/files
 ```
 
 #### 2. Upload a File
-- **Method:** TODO
-- **URL:** TODO
+- **Method:** `POST`
+- **URL:** `http://127.0.0.1:5000/files`
 - **Body:** TODO
 - **Response:** TODO
 
@@ -76,70 +76,70 @@ curl -X POST -F "file=@/path/to/file.txt" http://127.0.0.1:5000/files
 ```
 
 #### 3. Download a File
-- **Method:** TODO
-- **URL:** TODO
+- **Method:** `GET`
+- **URL:** `http://127.0.0.1:5000/files/<filename>`
 - **Response:** TODO
 
 **Example:**
 ```bash
-# TODO
+curl -o file.txt http://127.0.0.1:5000/files/file.txt
 ```
 
 #### 4. Rename a File
-- **Method:** TODO
-- **URL:** TODO
+- **Method:** `PUT`
+- **URL:** `http://127.0.0.1:5000/files/<filename>`
 - **Body:** TODO
 - **Response:** TODO
 
 **Example:**
 ```bash
-# TODO
 # curl can use -d option to specify the payload
 # like curl ... -d '{"foo":"bar"}' $url
 # it requires application/json content type header
+curl -H "Content-Type: application/json" -X PUT -d '{"new_filename":"newFile.txt"}' http://127.0.0.1:5000/files/file.txt
 ```
 
 **Success Response (200 OK):**
 ```json
 {
-  "message": "TODO"
+  "message": "File successfully renamed from 'file.txt' to 'newFile.txt'"
 }
 ```
 
 **Error Response (409 Conflict):**
 ```json
 {
-  "error": "TODO"
+  "error": "A file named 'newFile.txt' already exists"
 }
 ```
 
 #### 5. Delete a File
-- **Method:** TODO
-- **URL:** TODO
-- **Response:** TODO
+- **Method:** `DELETE`
+- **URL:** `http://127.0.0.1:5000/files/<filename>`
+- **Response:** 
 
 **Example:**
 ```bash
-# TODO
+curl -X DELETE http://127.0.0.1:5000/files/file.txt
 ```
 
 **Success Response (200 OK):**
 ```json
 {
-  "message": "TODO"
+  "message": "File 'file.txt' deleted successfully"
 }
 ```
 
 **Error Response (404 Not Found):**
 ```json
 {
-  "error": "TODO"
+  "error": "File '{filename}' not found"
 }
 ```
 
 ## File Storage
 
-Uploaded files are stored in the `TODO/` directory within the project root. This directory is automatically created when the application starts if it doesn't already exist.
+Uploaded files are stored in the `uploads/` directory within the project root. This directory is automatically created when the application starts if it doesn't already exist.
 
 ## Error Handling
 
